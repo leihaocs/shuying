@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="“计划有数”的当前调试版隐私说明：本机记录、模板、备份、剪贴板、模拟购买与在线页面访问日志。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>计划有数 · 隐私说明</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f7f0; --ink: #243b32; --green: #285445; --muted: #52645b; --line: #dce3d9; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.85 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 2px; }
+    .skip { position: absolute; top: -8rem; left: 1rem; padding: .5rem 1rem; background: white; z-index: 1; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(1080px, 100%); margin: auto; padding: 3.5rem 2rem 2rem; }
+    header { max-width: 850px; margin-bottom: 3rem; }
+    .eyebrow { display: inline-block; margin: 0 0 1rem; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 99px; color: var(--green); font-size: .85rem; font-weight: 600; }
+    h1 { margin: 0 0 1.1rem; font-size: clamp(1.8rem, 4.2vw, 2.8rem); line-height: 1.4; font-weight: 650; letter-spacing: -.035em; }
+    .intro { max-width: 43rem; margin: 0 0 .9rem; color: var(--muted); font-size: 1.08rem; }
+    .updated { margin: 0; color: var(--muted); font-size: .9rem; }
+    .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    nav { position: sticky; top: 1.5rem; padding: .15rem 0; }
+    nav h2 { margin: 0 0 .7rem; font-size: .95rem; }
+    nav ol { margin: 0; padding-left: 1.35rem; }
+    nav li { padding: .18rem 0; color: var(--muted); font-size: .9rem; }
+    nav a { text-decoration: none; }
+    article { min-width: 0; padding: 2rem 2.3rem; background: #fffef9; border: 1px solid var(--line); border-radius: 14px; }
+    section + section { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+    section h2 { margin: 0 0 .9rem; font-size: 1.18rem; line-height: 1.6; color: var(--green); }
+    section p { margin: .8rem 0 0; overflow-wrap: anywhere; }
+    footer { margin-top: 2rem; text-align: right; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .wrap { padding: 2rem 1.15rem 1.5rem; }
+      header { margin-bottom: 1.8rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      nav { position: static; padding: 0; }
+      nav ol { columns: 2; column-gap: 1.5rem; }
+      nav li { break-inside: avoid; }
+      article { padding: 1.4rem 1.15rem; border-radius: 10px; }
+    }
+    @media (max-width: 360px) { nav ol { columns: 1; } }
+    @media print {
+      body { background: white; color: black; }
+      .wrap { width: 100%; padding: 0; }
+      .layout { display: block; }
+      nav, footer, .skip { display: none; }
+      article { padding: 0; border: 0; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#policy">跳到正文</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">计划有数 · 本地数据说明</p>
+      <h1>计划有数 · 隐私说明</h1>
+      <p class="intro">记录与模板保存在本机；主动导出、复制或访问在线页面时的数据流，分别在下文说明。</p>
+      <p class="updated">更新日期：<time datetime="2026-11-28">2026-11-28</time></p>
+      <p class="updated"><a href="help.html">使用帮助</a> · <a href="mailto:380174722@qq.com">联系开发者</a></p>
+    </header>
+    <div class="layout">
+      <nav aria-label="隐私说明目录">
+        <h2>阅读目录</h2>
+        <ol>
+          <li><a href="#scope">适用范围</a></li>
+          <li><a href="#local-data">你在本机保存的信息</a></li>
+          <li><a href="#storage">保存位置与期限</a></li>
+          <li><a href="#export">备份、剪贴板与报告图片</a></li>
+          <li><a href="#simulation">调试版模拟购买</a></li>
+          <li><a href="#deletion">查看、修改与删除</a></li>
+          <li><a href="#website">在线页面与必要访问日志</a></li>
+          <li><a href="#permissions">设备能力与第三方组件</a></li>
+          <li><a href="#contact">联系与说明更新</a></li>
+        </ol>
+      </nav>
+      <main id="policy">
+        <article aria-label="隐私说明正文">
+          <section id="scope" aria-labelledby="scope-title">
+            <h2 id="scope-title">一、适用范围</h2>
+            <p>本说明适用于“计划有数”，一款用于记录个人目标、过程感想和指标的本地应用。</p>
+            <p>应用内可以离线阅读同一份说明。主动访问在线版本时，网站访问请求和必要日志的处理见第七节。</p>
+          </section>
+          <section id="local-data" aria-labelledby="local-data-title">
+            <h2 id="local-data-title">二、你在本机保存的信息</h2>
+            <p>你主动填写的目标名称、说明、归档状态，记录时间、感想，以及指标名称、数值、单位和进度类型会保存在本机。应用还保存用于编辑、排序、合并备份的本地标识、更新时间和删除标记。</p>
+            <p>指标组合模板保存模板名称及指标名称、单位、进度类型，不保存某次记录的数值。示例数据状态和调试版模拟解锁状态也保存在本机。</p>
+            <p>这些信息用于展示记录、计算统计、筛选回顾、复用模板和处理你主动进行的备份导入。应用当前没有应用账号、云同步、广告 SDK 或行为分析上传，也没有把上述记录和模板主动上传至开发者服务器的功能。</p>
+          </section>
+          <section id="storage" aria-labelledby="storage-title">
+            <h2 id="storage-title">三、保存位置与期限</h2>
+            <p>在手机应用中，数据通过系统提供的应用本地存储保存；在 Web 预览中，数据保存在当前浏览器的站点存储中。记录会保留到你编辑、删除或清除相应本地数据，模板会保留到你删除模板或清除相应本地数据。</p>
+            <p>当前版本未提供应用内独立密码或应用级数据加密。操作系统的设备备份、账号同步或恢复行为取决于设备和浏览器设置；应用本身不提供云端备份。</p>
+          </section>
+          <section id="export" aria-labelledby="export-title">
+            <h2 id="export-title">四、备份、剪贴板与报告图片</h2>
+            <p>你主动导出完整 JSON 备份时，备份会包含目标、记录、感想、指标、模板，以及合并所需的标识、更新时间和删除标记；模拟购买状态不包含在备份中。导入只处理你主动粘贴并确认的 JSON 文本，应用不会在后台持续读取剪贴板。</p>
+            <p>点击复制 JSON 或 CSV 会把相应内容放入系统剪贴板。CSV 包含当前筛选结果的目标、记录时间、感想和指标明细。其他获准访问剪贴板的应用或系统剪贴板同步服务可能读取、保存或同步这些内容，具体由你的系统设置和后续操作决定。</p>
+            <p>报告图片在本机生成 PNG 并预览，当前版本不直接写入相册。你使用系统截图或向其他应用粘贴、分享后，截图、文件或复制内容由你选择的设备、应用和服务处理，不会因删除本应用内记录而自动消失。JSON 和 CSV 为可读文本，请自行妥善保存。</p>
+          </section>
+          <section id="simulation" aria-labelledby="simulation-title">
+            <h2 id="simulation-title">五、调试版模拟购买</h2>
+            <p>本机模拟购买仅用于体验高级功能，保存一个本地解锁状态。它不会调起真实支付、不扣款、不产生真实订单，也不收集支付卡、收款账号或商店交易凭据。</p>
+            <p>重置为免费版只关闭模拟解锁，不删除已有记录、模板或导出内容。正式支付和平台恢复购买尚未接入；未来如接入真实支付，需要按实际数据处理另行更新说明。</p>
+          </section>
+          <section id="deletion" aria-labelledby="deletion-title">
+            <h2 id="deletion-title">六、查看、修改与删除</h2>
+            <p>你可以在应用内查看和编辑记录、删除单条记录、删除指标模板。归档目标只改变显示状态，不会删除相关记录。删除记录后，其内容会从当前记录中移除；应用会保留记录 ID 和删除时间等删除标记，防止合并旧备份时让已删除记录重新出现。</p>
+            <p>当前没有一键清空全部个人数据的按钮。如需清除本机应用数据，可使用系统提供的清除应用数据功能（如支持）或卸载应用；Web 预览的站点数据需在浏览器设置中清理。卸载通常会移除应用本地数据，但系统备份、剪贴板、你保存的 JSON/CSV 和截图不会保证随之清除，需要你另行管理。</p>
+            <p>换机、清理浏览器数据或卸载前，请主动导出并验证所需备份。开发者没有应用记录的云端副本，不能替你找回只存在原设备上的内容；重新导入你自行保留的备份也会重新带入其中的数据。</p>
+          </section>
+          <section id="website" aria-labelledby="website-title">
+            <h2 id="website-title">七、在线页面与必要访问日志</h2>
+            <p>iOS 和 Google Play 版本的在线帮助与隐私页使用 GitHub Pages，其他版本使用阿里云。只有当你主动使用浏览器访问在线页面时，浏览器才会为加载该页面发起相应网络请求；阅读应用内离线说明不需要加载网页。</p>
+            <p>阿里云服务器的访问日志会记录访问来源 IP、可能的代理转发 IP、访问时间、请求方法与路径（含可能的查询参数）、HTTP 认证用户名（如有）、响应状态码与返回字节数，以及浏览器提供的来源页面和 User-Agent。这些页面请求不包含应用内的目标、记录、感想、模板或备份。</p>
+            <p>访问日志用于提供页面服务、故障排查和安全处理。阿里云当前配置按天轮转，保留 10 份历史访问日志，轮转后的日志按配置压缩。访问 GitHub Pages 时，浏览器会向 GitHub 发起请求，访问日志由 GitHub 按其隐私声明处理。页面不使用广告、访问分析脚本、外部字体、第三方图片、表单或追踪 Cookie。</p>
+          </section>
+          <section id="permissions" aria-labelledby="permissions-title">
+            <h2 id="permissions-title">八、设备能力与第三方组件</h2>
+            <p>当前功能不主动读取通讯录、定位、相机、麦克风或照片库。剪贴板复制和系统截图按你主动执行的操作发生。</p>
+            <p>当前使用 Flutter 及本地存储组件实现界面和设备本地保存，未接入广告、用户行为分析或云端记录同步 SDK。设备操作系统、应用商店及你自行选择的分享或备份服务可能有其独立的数据处理；本说明只描述本应用和本在线说明页的当前行为。</p>
+          </section>
+          <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">九、联系与说明更新</h2>
+            <p>个人开发者联系渠道：380174722@qq.com。如对本调试版的数据处理有疑问，可通过该邮箱联系。请勿发送不必要的私密记录或完整备份。</p>
+            <p>本说明更新于 2026-11-28，描述当前调试版的数据处理方式。</p>
+          </section>
+        </article>
+      </main>
+    </div>
+    <footer><a href="#top">返回顶部</a> · 当前调试版</footer>
+  </div>
+</body>
+</html>

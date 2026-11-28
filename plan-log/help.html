@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="“计划有数”的使用帮助：创建目标、记录感想和指标、统计、模板、JSON 备份迁移、模拟付费与问题反馈。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>计划有数 · 使用帮助</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f7f0; --ink: #243b32; --green: #285445; --muted: #52645b; --line: #dce3d9; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.85 system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 2px; }
+    .skip { position: absolute; top: -8rem; left: 1rem; padding: .5rem 1rem; background: white; z-index: 1; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(1080px, 100%); margin: auto; padding: 3.5rem 2rem 2rem; }
+    header { max-width: 850px; margin-bottom: 3rem; }
+    .eyebrow { display: inline-block; margin: 0 0 1rem; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 99px; color: var(--green); font-size: .85rem; font-weight: 600; }
+    h1 { margin: 0 0 1.1rem; font-size: clamp(1.8rem, 4.2vw, 2.8rem); line-height: 1.4; font-weight: 650; letter-spacing: -.035em; }
+    .intro { max-width: 43rem; margin: 0 0 .9rem; color: var(--muted); font-size: 1.08rem; }
+    .updated { margin: 0; color: var(--muted); font-size: .9rem; }
+    .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 3rem; align-items: start; }
+    nav { position: sticky; top: 1.5rem; padding: .15rem 0; }
+    nav h2 { margin: 0 0 .7rem; font-size: .95rem; }
+    nav ol { margin: 0; padding-left: 1.35rem; }
+    nav li { padding: .18rem 0; color: var(--muted); font-size: .9rem; }
+    nav a { text-decoration: none; }
+    article { min-width: 0; padding: 2rem 2.3rem; background: #fffef9; border: 1px solid var(--line); border-radius: 14px; }
+    section + section { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+    section h2 { margin: 0 0 .9rem; font-size: 1.18rem; line-height: 1.6; color: var(--green); }
+    section p { margin: .8rem 0 0; overflow-wrap: anywhere; }
+    footer { margin-top: 2rem; text-align: right; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      .wrap { padding: 2rem 1.15rem 1.5rem; }
+      header { margin-bottom: 1.8rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      nav { position: static; padding: 0; }
+      nav ol { columns: 2; column-gap: 1.5rem; }
+      nav li { break-inside: avoid; }
+      article { padding: 1.4rem 1.15rem; border-radius: 10px; }
+    }
+    @media (max-width: 360px) { nav ol { columns: 1; } }
+    @media print {
+      body { background: white; color: black; }
+      .wrap { width: 100%; padding: 0; }
+      .layout { display: block; }
+      nav, footer, .skip { display: none; }
+      article { padding: 0; border: 0; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#guide">跳到正文</a>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">计划有数 · 使用指南</p>
+      <h1>计划有数 · 使用帮助</h1>
+      <p class="intro">从创建目标、记录每一步，到回顾和备份迁移。以下按当前调试版的实际操作说明，记录与模板保存在本机。</p>
+      <p class="updated">更新日期：<time datetime="2026-11-12">2026-11-12</time></p>
+      <p class="updated"><a href="privacy.html">隐私政策</a> · <a href="mailto:380174722@qq.com">联系开发者</a></p>
+    </header>
+    <div class="layout">
+      <nav aria-label="使用帮助目录">
+        <h2>操作目录</h2>
+        <ol>
+          <li><a href="#first-goal">从第一个目标开始</a></li>
+          <li><a href="#record">记下一步：感想和指标都可以</a></li>
+          <li><a href="#edit-time">补录、编辑与归档</a></li>
+          <li><a href="#statistics">回顾与统计怎样计算</a></li>
+          <li><a href="#templates">保存和套用指标模板</a></li>
+          <li><a href="#export-backup">导出完整备份：换机和卸载前先做</a></li>
+          <li><a href="#import-backup">合并导入与两台设备协作</a></li>
+          <li><a href="#reports">高级筛选、CSV 与图片报告</a></li>
+          <li><a href="#simulated-purchase">模拟付费与免费范围</a></li>
+          <li><a href="#support">保存失败与问题反馈</a></li>
+        </ol>
+      </nav>
+      <main id="guide">
+        <article aria-label="使用帮助正文">
+          <section id="first-goal" aria-labelledby="first-goal-title">
+            <h2 id="first-goal-title">一、从第一个目标开始</h2>
+            <p>“计划有数”用于自由记录个人目标的过程。打开“目标”页，点击“新目标”（空白状态下也可点“创建第一个目标”），填写“我想做的事”，按需补充原因、选择颜色，再点“保存目标”。</p>
+            <p>目标可以是阅读、运动、作品或任何想持续关注的事。保存后回到“计划有数”，点击“记下一步”，开始留下记录。初次使用可先体验内置示例，再根据首页“清除示例”的确认说明开始自己的记录。</p>
+          </section>
+          <section id="record" aria-labelledby="record-title">
+            <h2 id="record-title">二、记下一步：感想和指标都可以</h2>
+            <p>进入“记下一步”后，先确认这一步属于哪个目标。可以只写感想，也可以只填指标，或把两者组合起来；至少留下一段感想或一个完整指标，然后点击“留下这一步”。</p>
+            <p>阅读、跑步、时长和进度等按钮只是填写捷径。点击“+ 自定义”也能自行设置名称、数值和单位。数值须为有效的非负数字；进度使用 %，范围为 0–100。同一条记录里重复的指标请合并填写。</p>
+            <p>希望后续统计合在一起时，请保持指标名称、单位和类型一致。例如一直使用“阅读 / 页”，不要一会儿叫“阅读”、一会儿叫“读书”。</p>
+          </section>
+          <section id="edit-time" aria-labelledby="edit-time-title">
+            <h2 id="edit-time-title">三、补录、编辑与归档</h2>
+            <p>补录时，在记录编辑页点击时间旁的时钟按钮，依次选择日期和时间，再保存。旧记录的修改入口在记录右侧的更多菜单中，选择“编辑记录”；记录按你填写的记录时间排列，不按补录操作发生的时间排列。</p>
+            <p>更多菜单中的“删除记录”会要求确认。目标详情页的“归档”只把目标收起，不删除足迹；之后可在“目标”中找到“已归档的目标”，在列表点击“恢复”，或进入目标详情点击“恢复目标”继续记录。</p>
+          </section>
+          <section id="statistics" aria-labelledby="statistics-title">
+            <h2 id="statistics-title">四、回顾与统计怎样计算</h2>
+            <p>在“回顾统计”中选择“周”“月”或“年”，用左右箭头查看前后周期，也可选择具体目标。现有周期统计、目标筛选和曲线属于免费功能；手机上可展开“本周期统计”查看合计。</p>
+            <p>工作量只按同名、同单位、同类型的指标累计。例如两次“阅读 / 页”的 10 和 20 会得到 30 页；“页”和“小时”不会混加，工作量和进度也不会混加。可切换分段工作量与累计曲线。</p>
+            <p>进度取按记录时间排序的最近值，不把各次百分比相加。不同目标的进度分别查看；要看进度曲线，请选择具体目标。高级筛选中的各目标进度，则分别取筛选结果内的最近记录。</p>
+          </section>
+          <section id="templates" aria-labelledby="templates-title">
+            <h2 id="templates-title">五、保存和套用指标模板</h2>
+            <p>在支持模拟付费的体验包中，先按第九节完成模拟解锁。回到“记下一步”，组合常用指标并填写名称、单位和进度类型，点击“保存模板 · 高级”，给组合起名后保存；保存模板不要求复用某次记录的数值。</p>
+            <p>以后点击“套用模板 · 高级”并选择组合。模板只补充当前尚未添加的指标，新补充的数值为空，需要你填写本次的实际数值；已有输入数值和感想会保留。</p>
+            <p>模板保存名称、单位和是否进度，不保存旧数值。在模板列表点击删除图标并确认，只删除这个模板，不影响历史记录；重置模拟解锁也不会清空模板。</p>
+          </section>
+          <section id="export-backup" aria-labelledby="export-backup-title">
+            <h2 id="export-backup-title">六、导出完整备份：换机和卸载前先做</h2>
+            <p>先确认最近填写的记录已成功保存，再打开“我的”→“导出全部数据”，点击“复制完整备份”。随后自行粘贴到文本编辑器另存为 .json，或通过自己选择的方式传到另一台设备；点击复制不等于已经生成并保存了文件。</p>
+            <p>从 1.0.0 (6) 起，完整 JSON 备份包含目标、记录、指标、感想和指标模板，以及合并需要的标识、修改时间和删除标记。模拟解锁状态及本机示例状态不进入备份。</p>
+            <p>复制后检查文本是否完整。迁移时先保留原设备数据，在新设备导入并核对关键记录、日期和模板，再决定是否清理原设备。卸载应用或清理浏览器站点数据前，请先完成需要的导出备份。</p>
+          </section>
+          <section id="import-backup" aria-labelledby="import-backup-title">
+            <h2 id="import-backup-title">七、合并导入与两台设备协作</h2>
+            <p>在另一台设备打开“我的”→“合并导入”，粘贴完整 JSON，再点“验证并合并”。无效备份会提示错误，不修改原有记录和模板；保存失败时也会提示重试。</p>
+            <p>当前版本兼容不含模板的旧版记录备份，导入旧备份不会清空本机模板。同一份备份重复合并，不会重复添加同一记录或同一定义的模板；同一记录发生修改冲突时，保留修改时间较新的版本，请让两台设备的系统时间保持准确。</p>
+            <p>本机保留的删除标记会阻止旧备份中的已删除记录重新出现。删除标记也随新备份迁移，因此换机时应使用删除操作之后导出的最新备份；全新安装若只有删除之前的旧备份，就没有后来发生的删除信息。</p>
+            <p>两台设备可以按“导出→另一台合并并核对→继续编辑→重新导出回传”的方式轮换使用。应用当前没有账号或自动云同步，修改不会自动到达另一台设备。</p>
+          </section>
+          <section id="reports" aria-labelledby="reports-title">
+            <h2 id="reports-title">八、高级筛选、CSV 与图片报告</h2>
+            <p>模拟解锁后，打开“高级回顾与报告”，或在“免费与高级功能”中点击“体验高级回顾与报告”。开始日、结束日、目标和关键词会同时生效，起止日均包含在筛选范围内；关键词可搜索目标、感想、指标、数值或单位。需要重新查看全部记录时，点“清除筛选”。</p>
+            <p>点击“复制 CSV”获得当前筛选明细。每个指标占一行，只有感想的记录也保留一行；复制后可粘贴到表格，按需用逗号分列，或先粘贴到文本编辑器另存为 UTF-8 .csv。应用本身不直接保存 CSV 文件。</p>
+            <p>点击“生成报告图片”查看实际 PNG 预览，可使用系统截图保存。当前版本不直接写入相册；报告中的工作量和进度各展示前 12 项，完整筛选明细可通过 CSV 查看。</p>
+          </section>
+          <section id="simulated-purchase" aria-labelledby="simulated-purchase-title">
+            <h2 id="simulated-purchase-title">九、模拟付费与免费范围</h2>
+            <p>只有开启模拟付费体验开关的调试包才有模拟购买入口。从“我的”进入“免费与高级功能”，点击“模拟付费并解锁（不扣费）”，便可体验本机的模板、高级筛选、CSV 和图片报告。</p>
+            <p>这项操作不调起真实支付、不扣款、不产生真实订单。普通包的正式购买尚未开放，价格待定；没有模拟入口时，请以当前安装包的说明为准。</p>
+            <p>基础目标、记录、自定义指标、现有回顾统计、JSON 导出与合并导入继续免费。点击“重置为免费版（调试）”只关闭模拟解锁，不删除记录、模板或已有输出。数据备份只迁移数据，不迁移模拟解锁状态，也不代表跨平台购买权益互通。</p>
+          </section>
+          <section id="support" aria-labelledby="support-title">
+            <h2 id="support-title">十、保存失败与问题反馈</h2>
+            <p>如果出现“保存失败，填写内容已保留，请重试”，请先留在当前编辑页，检查设备可用存储后重试。未提交的输入只在仍打开的编辑页中保留，关闭页面或重启可能丢失；必要时先手动复制感想和数值，不要把失败提示当作已经保存。</p>
+            <p>备份读取或导入失败时，保留原设备和已有备份，按提示重试，不要通过卸载或清空数据来排查。数据保存在本机，开发者没有云端副本可以代为恢复；你保存到其他应用中的备份、剪贴板和截图也需要自行管理。</p>
+            <p>个人开发者联系邮箱：380174722@qq.com。反馈时请提供设备平台和系统版本、应用版本、复现步骤、预期结果与实际结果，可附经过脱敏的截图。请勿直接发送完整备份、私密感想或不必要的个人信息。隐私说明可查看配套的“隐私政策”页面。</p>
+          </section>
+        </article>
+      </main>
+    </div>
+    <footer><a href="privacy.html">隐私政策</a> · <a href="#top">返回顶部</a> · 当前调试版</footer>
+  </div>
+</body>
+</html>
