@@ -17,8 +17,8 @@
 | 类别 | 可考虑“生活时尚” | 按真实用途与后台现有可选项确定；已有合适类别可沿用 |
 | 开发者主体 | 现有个人主体 | 不改成组织、不变更主体 |
 | 公开支持邮箱 | `380174722@qq.com` | 来源为当前隐私政策；用户核对收信及 Console 验证状态 |
-| 隐私政策 | `https://leihaocs.github.io/shuying/privacy.html` | 实际页面可访问，正文与本次包一致 |
-| 支持网址 | `https://leihaocs.github.io/shuying/support.html` | 保持 iOS / Play 用 GitHub 的既定方案 |
+| 隐私政策 | `https://leihaocs.github.io/app-pages/shuying/privacy.html` | 下次发布前核对线上政策版本与实际包一致 |
+| 支持网址 | `https://leihaocs.github.io/app-pages/shuying/support.html` | 保持 iOS / Play 用 GitHub 的既定方案 |
 | 包版本 | 营销版本 `1.0.0`、候选号 `7` | 以新产物内清单为准；占号先报告，不自增到 8 |
 | 广告 | 当前源码：不含广告 | 未接入广告 SDK 或广告位；提交前核对最终依赖 |
 | 应用账号 | 不提供应用内账号注册或登录 | Google 商店账号不是本应用账号；不编造审核账号 |

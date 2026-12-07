@@ -27,7 +27,7 @@ class MainActivity : FlutterActivity() {
     @Volatile private var fileGeneration = 0
     private val fileIO = Executors.newSingleThreadExecutor()
     private val supportUrl: String
-        get() = if (BuildConfig.FLAVOR == "play") "https://leihaocs.github.io/shuying/support.html"
+        get() = if (BuildConfig.FLAVOR == "play") "https://leihaocs.github.io/app-pages/shuying/support.html"
                 else "https://bookmovie-revisit.cn/support.html"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {

@@ -2,7 +2,7 @@
 
 ## 网页渠道规则（2026-11-06 最新授权）
 
-iOS、Google Play 保持 `https://leihaocs.github.io/shuying/`；鸿蒙和所有国内安卓（含华为安卓、direct）统一使用 `https://bookmovie-revisit.cn/`，隐私和帮助路径分别为 `privacy.html`、`support.html`。应用内帮助页展示、复制和实际打开共用原生渠道配置，隐私正文继续支持离线查看。
+下一版 iOS、Google Play 使用 `https://leihaocs.github.io/app-pages/shuying/`；鸿蒙和所有国内安卓（含华为安卓、direct）统一使用 `https://bookmovie-revisit.cn/`，隐私和帮助路径分别为 `privacy.html`、`support.html`。应用内帮助页展示、复制和实际打开共用原生渠道配置，隐私正文继续支持离线查看。
 
 本轮仅修改代码、测试期望和发布资料，**不编译、不出包、不安装**；App 内新链接随下次出包带入。商店后台按[双站与渠道配置](../store/隐私支持网页双站与渠道配置-2026-11-06.md)填写，构建号保持原约定。
 

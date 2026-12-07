@@ -8,7 +8,7 @@ import '../widgets/bits.dart';
 class SupportPage extends StatefulWidget {
   const SupportPage({super.key});
 
-  static const githubUrl = 'https://leihaocs.github.io/shuying/support.html';
+  static const githubUrl = 'https://leihaocs.github.io/app-pages/shuying/support.html';
   static const domesticUrl = 'https://bookmovie-revisit.cn/support.html';
   static const email = '380174722@qq.com';
 

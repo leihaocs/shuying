@@ -105,7 +105,7 @@ Play 版按既定要求保留首启样例。Pro 首发是否开放需单独确�
 
 隐私页应公开可访问、无地区限制、非 PDF，内容与应用一致；Google 没有一概禁止 GitHub Pages。国内 OPPO 的托管限制单独处理。[Google 隐私要求](https://support.google.com/googleplay/android-developer/answer/17517561?hl=zh-Hans&rd=2)
 
-网页发布约定：根目录 `privacy.html` / `support.html` 保留商店当前使用内容；面向后续新包的新稿存于 [website/policies/privacy.html](website/policies/privacy.html)、[website/policies/support.html](website/policies/support.html)。本轮 GitHub 同步不提前替换这两张现行网页。未来新包验收后，再把核对后的新稿同步根目录及对应阿里云网页，并核验公开页面与应用正文一致。
+Google Play 尚未首发。首次提交商店资料时，隐私政策填写 `https://leihaocs.github.io/app-pages/shuying/privacy.html`，支持网址填写 `https://leihaocs.github.io/app-pages/shuying/support.html`。iOS 使用相同地址。发布时在 leihaocs/app-pages 的 shuying/ 目录核对两页正文与该版本一致。国内安卓与鸿蒙继续使用 bookmovie-revisit.cn。
 
 内部测试可先用少数人排查 Play 下载、启动、记录、重启保存、升级保留和备份问题；它不能替代封闭测试的 14 天条件。
 

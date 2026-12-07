@@ -228,3 +228,7 @@
 
 - 项目级版本入口为 `项目版本总览.md`，集中记录 iOS、鸿蒙、华为安卓、Google Play、其他安卓五类的正式发布版本与调试 / 测试候选。后续交付更新对应行及证据，正式基线 6 / 候选 7 不变。
 - 在架实际版本与构建基线分开；未确认项明确待核对，不将测试包或编译通过视为商店已发布。本次只整理文档，不构建、安装或上传。
+
+## 2026-12-07 下一版海外渠道网页
+
+下一版起，iOS 与 Google Play 的隐私政策和帮助页由 `leihaocs/app-pages` 的 `shuying/` 目录维护，对应 `https://leihaocs.github.io/app-pages/shuying/privacy.html` 和 `https://leihaocs.github.io/app-pages/shuying/support.html`。发版时同步商店字段；鸿蒙及所有国内安卓继续使用 `bookmovie-revisit.cn`。

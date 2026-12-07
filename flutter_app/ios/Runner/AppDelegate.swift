@@ -44,7 +44,7 @@ final class AppServices: NSObject, UIDocumentPickerDelegate, UIAdaptivePresentat
   private weak var shareController: UIActivityViewController?
   var updates: Task<Void, Never>?
   let productID = "com.bookmovie.revisit.app.pro.lifetime"
-  let supportURL = "https://leihaocs.github.io/shuying/support.html"
+  let supportURL = "https://leihaocs.github.io/app-pages/shuying/support.html"
 
   init(messenger: FlutterBinaryMessenger) {
     backup = FlutterMethodChannel(name: "com.bookmovie.revisit/backup", binaryMessenger: messenger)

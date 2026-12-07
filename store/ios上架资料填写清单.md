@@ -32,8 +32,8 @@
 | 主要语言 / 类别 | App 信息 | 简体中文 / 图书；次要类别可考虑效率，按实际定位确认 |
 | 描述 / 关键词 | iOS 1.0 版本页 | 使用下方草稿；核对与最终功能一致 |
 | 版权 | 版本页 | `2026 著作权人真实姓名`；使用实际权利人，勿把占位内容直接提交 |
-| 支持 URL | 版本页 | 三端共用页面已完成：`support.html`；部署并验证后填写 `https://leihaocs.github.io/shuying/support.html`，未验证上线前不填写为已完成 |
-| 隐私政策 URL | App 隐私 | 当前登记 `https://leihaocs.github.io/shuying/privacy.html`，更新文案并验证访问后使用 |
+| 支持 URL | 版本页 | 三端共用页面已完成：`support.html`；部署并验证后填写 `https://leihaocs.github.io/app-pages/shuying/support.html`，未验证上线前不填写为已完成 |
+| 隐私政策 URL | App 隐私 | 下次发布填写 `https://leihaocs.github.io/app-pages/shuying/privacy.html`，更新文案并验证访问后使用 |
 | 数据申报 | App 隐私 | 依据实际无上传、无追踪行为及依赖复核；符合时申报“不收集数据”，无需把本机记录当作开发者收集 |
 | 年龄分级 | App 信息 → 年龄分级 | 按实际答题：无社交、无用户公开内容、无无限制网页浏览、无赌博等；最终分级由问卷生成，不预写 4+ |
 | 出口合规 | 所选构建 / 后台提示 | 依据实际加密功能与豁免情况作答，核对最终包的声明 |
