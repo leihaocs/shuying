@@ -220,6 +220,9 @@ class SettingsPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
+                      if (const String.fromEnvironment('FLUTTER_APP_FLAVOR') ==
+                          'huawei')
+                        _HuaweiUpdateButton(),
                       const _InfoRow(
                         label: '隐私政策版本',
                         value: PrivacyPolicyPage.version,
@@ -418,4 +421,38 @@ class _InfoRow extends StatelessWidget {
       ],
     );
   }
+}
+
+class _HuaweiUpdateButton extends StatefulWidget {
+  @override
+  State<_HuaweiUpdateButton> createState() => _HuaweiUpdateButtonState();
+}
+
+class _HuaweiUpdateButtonState extends State<_HuaweiUpdateButton> {
+  bool _checking = false;
+
+  Future<void> _check() async {
+    setState(() => _checking = true);
+    String? message;
+    try {
+      const channel = MethodChannel('com.bookmovie.revisit/purchases');
+      message = await channel.invokeMethod<String>('checkAppUpdate');
+    } on PlatformException catch (e) {
+      message = e.message ?? '暂时无法检查更新';
+    } on MissingPluginException {
+      message = '当前版本未提供更新服务';
+    } finally {
+      if (mounted) setState(() => _checking = false);
+    }
+    if (mounted && message != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+        onPressed: _checking ? null : _check,
+        child: Text(_checking ? '正在检查…' : '检查更新'),
+      );
 }

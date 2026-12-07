@@ -23,7 +23,7 @@ TARGET="${1:-all}"
 
 # 读取统一版本并校验：候选号始终为用户指定的正式号 +1。
 source "$APP_DIR/tool/build_version.sh"
-echo "==> 版本号：pubspec.yaml = $APP_VER_RAW → 注入 $APP_VER_NAME ($APP_VER_BUILD)"
+echo "==> 版本号：pubspec.yaml = $APP_VER_RAW"
 
 build_android() {
   echo "==> Android release（APK + AAB）"
@@ -44,7 +44,7 @@ build_ios() {
 
 build_ohos() {
   local artifact="${1:-app}"
-  echo "==> HarmonyOS release（${artifact}）"
+  echo "==> HarmonyOS $APP_VER_NAME($APP_VER_BUILD) release（${artifact}）"
   local deveco_contents="/Applications/DevEco-Studio.app/Contents"
   export DEVECO_SDK_HOME="$deveco_contents/sdk"
   export HOS_SDK_HOME="$DEVECO_SDK_HOME"
@@ -55,6 +55,24 @@ build_ohos() {
   if [ ! -x "$OHOS_FLUTTER/bin/flutter" ] || [ ! -d "$DEVECO_SDK_HOME/default" ]; then
     echo "    构建失败：未找到鸿蒙 Flutter 或 DevEco HarmonyOS SDK"
     return 1
+  fi
+
+  # 正式包必须使用具有内购能力的发布 Profile，先检查再清理构建缓存。
+  if [ "$artifact" = app ]; then
+    python3 - "$APP_DIR/ohos/build-profile.json5" <<'PYPROFILE'
+import json, subprocess, sys
+from pathlib import Path
+config = json.loads(Path(sys.argv[1]).read_text())["app"]
+name = next(p["signingConfig"] for p in config["products"] if p["name"] == "default")
+profile = Path(next(s["material"]["profile"] for s in config["signingConfigs"] if s["name"] == name))
+if not profile.is_file():
+    sys.exit(f"未找到正式发布 Profile：{profile}")
+data = json.loads(subprocess.check_output(["openssl", "smime", "-verify", "-noverify", "-inform", "DER", "-in", str(profile)]))
+bundle = data.get("bundle-info", {})
+if (data.get("type") != "release" or bundle.get("bundle-name") != "com.bookmovie.revisit.app.hm"
+        or "com.huawei.service.iap" not in data.get("app-services-capabilities", {})):
+    sys.exit("正式发布 Profile 必须匹配鸿蒙包名并包含 com.huawei.service.iap")
+PYPROFILE
   fi
 
   # Flutter 每次构建会从 SDK 缓存复制 HAR，先应用可重复的输入法补丁。

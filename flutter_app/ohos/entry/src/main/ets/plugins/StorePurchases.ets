@@ -4,7 +4,7 @@ import MethodCall from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodCall
 import common from '@ohos.app.ability.common';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { iap } from '@kit.IAPKit';
-import { HUAWEI_APP_ID, HUAWEI_CLIENT_ID, HUAWEI_PRODUCT_ID, SANDBOX_ONLY } from './HuaweiIapConfig';
+import { HUAWEI_APP_ID, HUAWEI_CLIENT_ID, HUAWEI_PRODUCT_ID } from './HuaweiIapConfig';
 import { VerifiedPurchaseOrder, verifyPurchaseOrder } from './PurchaseVerification';
 
 interface PurchaseData {
@@ -29,8 +29,6 @@ class StoreFailure extends Error {
   }
 }
 
-// This first integration is deliberately sandbox-only. A verified sandbox
-// entitlement lasts only for this foreground session, never as a paid license.
 export default class StorePurchases implements MethodCallHandler {
   private context: common.UIAbilityContext;
   private channel: MethodChannel | null = null;
@@ -39,7 +37,7 @@ export default class StorePurchases implements MethodCallHandler {
   private attached: boolean = false;
   private foreground: boolean = true;
   private generation: number = 0;
-  private sandboxEntitled: boolean = false;
+  private entitled: boolean = false;
 
   constructor(context: common.UIAbilityContext) {
     this.context = context;
@@ -53,7 +51,7 @@ export default class StorePurchases implements MethodCallHandler {
 
   detach(): void {
     this.generation++;
-    this.sandboxEntitled = false;
+    this.entitled = false;
     const pending = this.pending;
     this.pending = null;
     this.pendingMethod = '';
@@ -77,7 +75,7 @@ export default class StorePurchases implements MethodCallHandler {
       const pending = this.pending;
       this.pending = null;
       this.pendingMethod = '';
-      pending?.error('interrupted', '沙盒会话已结束，返回应用后请刷新。', null);
+      pending?.error('interrupted', '购买会话已结束，返回应用后请刷新。', null);
     }
   }
 
@@ -116,7 +114,7 @@ export default class StorePurchases implements MethodCallHandler {
           return;
         }
         try {
-          await this.requireSandbox();
+          await this.requireEnvironment();
         } catch (error) {
           const failure = this.failure(error as Error);
           if (this.isSetupFailure(failure.code)) {
@@ -134,11 +132,12 @@ export default class StorePurchases implements MethodCallHandler {
         return;
       }
       if (method === 'restore') {
-        await this.requireSandbox();
+        await this.requireEnvironment();
         this.assertCurrent(result, generation);
         const owned = await this.refreshEntitlement(result, generation, true);
         this.assertCurrent(result, generation);
         if (!owned) {
+          if (!this.sandbox) throw new StoreFailure('not_owned', '当前华为账号没有可恢复的 Pro 购买。');
           throw new StoreFailure('sandbox_restore_unavailable', '当前没有待恢复的沙盒订单。华为已确认发货的沙盒非消耗型订单不会再次返回，可重新购买进行测试。');
         }
         this.success(result, true);
@@ -155,11 +154,11 @@ export default class StorePurchases implements MethodCallHandler {
 
   private async product(): Promise<StoreProduct> {
     try {
-      await this.requireSandbox();
+      await this.requireEnvironment();
       const product = await this.queryProduct();
       return {
         purchasesEnabled: true,
-        sandbox: true,
+        sandbox: this.sandbox,
         productId: HUAWEI_PRODUCT_ID,
         price: product.localPrice
       };
@@ -167,7 +166,7 @@ export default class StorePurchases implements MethodCallHandler {
       const failure = this.failure(error as Error);
       return {
         purchasesEnabled: false,
-        sandbox: true,
+        sandbox: this.sandbox,
         productId: HUAWEI_PRODUCT_ID,
         message: failure.message,
         code: failure.code
@@ -189,7 +188,7 @@ export default class StorePurchases implements MethodCallHandler {
   }
 
   private async buy(result: MethodResult, generation: number): Promise<void> {
-    await this.requireSandbox();
+    await this.requireEnvironment();
     await this.queryProduct();
     this.assertCurrent(result, generation);
     let purchase: iap.CreatePurchaseResult;
@@ -257,12 +256,12 @@ export default class StorePurchases implements MethodCallHandler {
     // Only an empty query may preserve a verified current foreground session.
     // A new signed negative order still revokes it, and background always clears.
     this.setEntitlement(deliverable.length > 0 ||
-      (preserveSandboxSession && latest.size === 0 && this.sandboxEntitled));
+      (this.sandbox && preserveSandboxSession && latest.size === 0 && this.entitled));
     for (const order of deliverable) {
       this.assertCurrent(result, generation);
       await this.finish(order, result, generation);
     }
-    return this.sandboxEntitled;
+    return this.entitled;
   }
 
   private async queryOrders(queryType: iap.PurchaseQueryType, result: MethodResult,
@@ -298,7 +297,7 @@ export default class StorePurchases implements MethodCallHandler {
       if (typeof data !== 'string' || data.length > 256 * 1024) throw new Error('Invalid purchase data');
       const purchase = JSON.parse(data) as PurchaseData;
       if (typeof purchase.jwsPurchaseOrder !== 'string') throw new Error('Missing signed order');
-      return await verifyPurchaseOrder(purchase.jwsPurchaseOrder, HUAWEI_APP_ID, true);
+      return await verifyPurchaseOrder(purchase.jwsPurchaseOrder, HUAWEI_APP_ID, this.sandbox);
     } catch (_) {
       throw new StoreFailure('receipt', '购买凭证校验未通过，暂未解锁。请刷新商店状态或恢复购买。');
     }
@@ -323,19 +322,23 @@ export default class StorePurchases implements MethodCallHandler {
     }
   }
 
+  private get sandbox(): boolean {
+    return this.context.applicationInfo.appProvisionType === 'debug';
+  }
+
   private configurationFailure(): StoreFailure | null {
-    if (!SANDBOX_ONLY) return new StoreFailure('configuration', '当前版本仅用于内购沙盒验证，正式购买尚未启用。');
+    if (!this.sandbox && this.context.applicationInfo.appProvisionType !== 'release') return new StoreFailure('configuration', '未知的应用签名类型。');
     if (!/^\d+$/.test(HUAWEI_APP_ID) || HUAWEI_CLIENT_ID.length === 0) {
       return new StoreFailure('configuration', '鸿蒙内购调试配置尚未完成，请补齐应用身份和新的调试 Profile。');
     }
     return null;
   }
 
-  private async requireSandbox(): Promise<void> {
+  private async requireEnvironment(): Promise<void> {
     const configuration = this.configurationFailure();
     if (configuration !== null) throw configuration;
     await iap.queryEnvironmentStatus(this.context);
-    if (!await iap.isSandboxActivated(this.context)) {
+    if (this.sandbox && !await iap.isSandboxActivated(this.context)) {
       throw new StoreFailure('sandbox', '当前未进入沙盒测试环境，购买入口已关闭。请检查测试账号和调试签名。');
     }
   }
@@ -347,8 +350,8 @@ export default class StorePurchases implements MethodCallHandler {
   }
 
   private setEntitlement(owned: boolean): void {
-    if (this.sandboxEntitled === owned) return;
-    this.sandboxEntitled = owned;
+    if (this.entitled === owned) return;
+    this.entitled = owned;
     if (this.attached) this.channel?.invokeMethod('changed', owned);
   }
 
@@ -380,7 +383,7 @@ export default class StorePurchases implements MethodCallHandler {
       case iap.IAPErrorCode.APP_NOT_AUTHORIZED:
         message = '应用内购尚未获得授权，请检查能力开关、应用身份及更新后的调试 Profile。'; break;
       case iap.IAPErrorCode.ACCOUNT_NOT_LOGGED_IN:
-        message = '请先在手机设置中登录已添加的华为沙盒测试账号。'; break;
+        message = '请先在手机设置中登录华为账号。'; break;
       case iap.IAPErrorCode.APP_NOT_DEBUG:
         message = '当前签名不支持沙盒测试，需要使用更新后的调试 Profile。'; break;
       case iap.IAPErrorCode.ACCOUNT_NOT_TEST:

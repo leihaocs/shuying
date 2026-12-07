@@ -3,6 +3,7 @@ allprojects {
         // 国内镜像优先，加速依赖下载
         maven("https://maven.aliyun.com/repository/google")
         maven("https://maven.aliyun.com/repository/public")
+        maven("https://developer.huawei.com/repo/")
         google()
         mavenCentral()
     }

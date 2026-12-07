@@ -6,6 +6,9 @@ import io.flutter.plugin.common.MethodChannel
 
 // 非 Play 渠道尚未接入支付，不创建 Google Billing 客户端。
 class StorePurchases(activity: Activity, messenger: BinaryMessenger) {
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?): Boolean = false
+    fun dispose() { }
+
     init {
         MethodChannel(messenger, "com.bookmovie.revisit/purchases")
             .setMethodCallHandler { call, result ->

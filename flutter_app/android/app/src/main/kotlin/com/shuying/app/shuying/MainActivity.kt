@@ -21,6 +21,7 @@ class MainActivity : FlutterActivity() {
     private var shareActive = false
     private var fileRequestCode: Int? = null
     private var shareRequestCode: Int? = null
+    private var storePurchases: StorePurchases? = null
     private var nextRequestCode = 1000
     @Volatile private var destroyed = false
     @Volatile private var fileGeneration = 0
@@ -142,11 +143,13 @@ class MainActivity : FlutterActivity() {
                     startActivityForResult(intent, code)
                 } catch (e: Exception) { finishFile(error = e.message) }
             }
-        StorePurchases(this, flutterEngine.dartExecutor.binaryMessenger)
+        storePurchases?.dispose()
+        storePurchases = StorePurchases(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (storePurchases?.onActivityResult(requestCode, resultCode, data) == true) return
         if (requestCode == shareRequestCode) {
             shareRequestCode = null
             shareActive = false
@@ -190,12 +193,16 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        storePurchases?.dispose()
+        storePurchases = null
         abandonFileOperations()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
     override fun onDestroy() {
         destroyed = true
+        storePurchases?.dispose()
+        storePurchases = null
         abandonFileOperations()
         fileIO.shutdown()
         super.onDestroy()

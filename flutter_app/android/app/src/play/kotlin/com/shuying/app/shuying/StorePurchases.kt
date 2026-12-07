@@ -14,6 +14,9 @@ import java.security.spec.X509EncodedKeySpec
 import java.util.concurrent.Executors
 
 class StorePurchases(private val activity: Activity, messenger: BinaryMessenger) : PurchasesUpdatedListener {
+    fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?): Boolean = false
+    fun dispose() { }
+
     private val session = ++activeSession
     private val channel = MethodChannel(messenger, "com.bookmovie.revisit/purchases")
     private val productId = "com.bookmovie.revisit.app.pro.lifetime"

@@ -75,10 +75,12 @@ function fixture(overrides = {}, configuration = {}) {
       verifyPurchaseOrder: async (jws, applicationId, sandbox) => {
         calls.push({ verify: jws });
         assert.equal(applicationId, config.HUAWEI_APP_ID);
-        assert.equal(sandbox, true);
+        assert.equal(sandbox, config.SANDBOX_ONLY);
         const value = receipts.get(jws);
         if (!value) throw new Error('Invalid receipt');
-        return await value;
+        const order = await value;
+        assert.equal(order.environment, sandbox ? 'SANDBOX' : 'NORMAL');
+        return order;
       }
     }
   };
@@ -87,7 +89,7 @@ function fixture(overrides = {}, configuration = {}) {
     if (!modules[name]) throw new Error(`Unexpected native dependency ${name}`);
     return modules[name];
   }, module, module.exports);
-  const store = new module.exports.default({});
+  const store = new module.exports.default({ applicationInfo: { appProvisionType: config.SANDBOX_ONLY ? 'debug' : 'release' } });
   store.attach({ getBinaryMessenger: () => null });
   function call(method) {
     const wait = pending();
@@ -122,9 +124,14 @@ test('missing Client ID prevents all platform calls and buying', async () => {
   assert.equal(f.calls.length, 0);
 });
 
-test('production is disabled and a non-sandbox account cannot buy', async () => {
+test('release verifies production receipts and debug requires sandbox', async () => {
   const production = fixture({}, { SANDBOX_ONLY: false });
-  assert.equal((await production.call('buy')).error.code, 'configuration');
+  assert.equal((await production.call('buy')).error.code, 'receipt');
+  production.receipts.set('valid', signedOrder({ environment: 'NORMAL' }));
+  assert.equal((await production.call('buy')).value, 'purchased');
+  assert.equal((await production.call('status')).value, false);
+  production.responses.push({ purchaseDataList: [envelope('valid')] });
+  assert.equal((await production.call('restore')).value, true);
   const f = fixture({ isSandboxActivated: async () => false });
   assert.equal((await f.call('product')).value.purchasesEnabled, false);
   assert.equal((await f.call('buy')).error.code, 'sandbox');

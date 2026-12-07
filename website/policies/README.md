@@ -7,3 +7,5 @@
 iOS / Google Play 使用 GitHub Pages；鸿蒙及所有国内安卓使用阿里云自有域名。部署使用 `tool/publish_web_pages.sh`，记录见 `store/隐私帮助双站发布-2026-11-28.md`。
 
 `website/aliyun/` 独立保存官网首页和公安图标，本次不修改。
+
+2026-12-03：为新增华为安卓 HMS Core IAP 补充隐私说明，政策版本 2026-12-03，目前仅 `privacy.html` 为下一版更新源，与根目录线上版本暂有差异。本轮未授权重新部署网站；正式出包前需要对齐线上页面。

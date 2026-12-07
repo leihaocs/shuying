@@ -49,6 +49,19 @@ android {
     productFlavors {
         create("direct") { dimension = "store" }
         create("play") { dimension = "store" }
+        create("huawei") {
+            proguardFile("src/huawei/hms-r8.pro")
+            dimension = "store"
+            val iapKey = (project.findProperty("HUAWEI_IAP_PUBLIC_KEY") as? String
+                ?: file("src/huawei/iap-public-key.txt").readText().trim())
+                .replace("\\", "\\\\").replace("\"", "\\\"")
+            buildConfigField("String", "HUAWEI_IAP_PUBLIC_KEY", "\"$iapKey\"")
+            // 先完成沙盒交易验收；正式收费必须显式选择生产构建。
+            buildConfigField("boolean", "HUAWEI_IAP_SANDBOX_ONLY",
+                (project.findProperty("HUAWEI_IAP_SANDBOX_ONLY") as? String ?: "true").also {
+                    require(it == "true" || it == "false")
+                })
+        }
     }
 
     signingConfigs {
@@ -85,4 +98,10 @@ flutter {
 }
 
 // Google Play 渠道需要控制台 RSA 公钥；无公钥时禁用购买，不伪造权益。
-dependencies { add("playImplementation", "com.android.billingclient:billing:8.3.0") }
+dependencies {
+    add("playImplementation", "com.android.billingclient:billing:8.3.0")
+    add("huaweiImplementation", "com.huawei.hms:appservice:6.16.2.300")
+    add("huaweiImplementation", "com.huawei.hms:iap:6.16.6.306")
+    add("testImplementation", "junit:junit:4.13.2")
+    add("testImplementation", "org.json:json:20240303")
+}

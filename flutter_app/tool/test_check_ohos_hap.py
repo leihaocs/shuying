@@ -12,7 +12,7 @@ def package(debug=False, jit=False, engine=b'1' * 32, version_code=7):
     with zipfile.ZipFile(data, 'w') as archive:
         archive.writestr('module.json', json.dumps({
             'app': {'bundleName': 'com.bookmovie.revisit.app.hm',
-                    'versionName': '1.0.0', 'versionCode': version_code, 'debug': debug},
+                    'versionName': '1.0.1', 'versionCode': version_code, 'debug': debug},
             'module': {'deviceTypes': ['phone']}}))
         archive.writestr('libs/arm64-v8a/libapp.so',
                          bytes.fromhex('f5f5dcdc') + bytes(16) + b'1' * 32)
@@ -40,5 +40,5 @@ if __name__ == '__main__':
     with zipfile.ZipFile(app, 'w') as archive:
         archive.writestr('entry.hap', package().getvalue())
     app.seek(0)
-    assert check_hap(app)[0]['version'] == '1.0.0(7)'
+    assert check_hap(app)[0]['version'] == '1.0.1(7)'
     print('通过：release HAP/APP 放行，debug/JIT、错快照与误升号拒绝。')
