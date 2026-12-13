@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-flutter_revision=6a19cca56475dbfba1478ee68d7bd0c2ef891da1
+flutter_version=3.47.5
 app_dir="${CI_PRIMARY_REPOSITORY_PATH:?}/flutter_app"
 flutter_dir="${CI_WORKSPACE_PATH:?}/flutter-sdk"
 build_number="${CI_BUILD_NUMBER:?}"
@@ -11,9 +11,7 @@ if [[ ! "$build_number" =~ ^[0-9]+$ || "$build_number" -lt 9 ]]; then
   exit 1
 fi
 
-git init -q "$flutter_dir"
-git -C "$flutter_dir" fetch --depth 1 https://github.com/flutter/flutter.git "$flutter_revision"
-git -C "$flutter_dir" checkout --detach FETCH_HEAD
+git clone --depth 1 --branch "$flutter_version" https://github.com/flutter/flutter.git "$flutter_dir"
 flutter="$flutter_dir/bin/flutter"
 
 cd "$app_dir"
